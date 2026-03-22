@@ -1,0 +1,50 @@
+SET FOREIGN_KEY_CHECKS = 0;
+
+TRUNCATE TABLE stock_movements;
+TRUNCATE TABLE products;
+TRUNCATE TABLE suppliers;
+
+SET FOREIGN_KEY_CHECKS = 1;
+
+INSERT INTO suppliers (supplier_name, contact, phone, email, address, created_at)
+VALUES
+('Hana Trading', 'Hana', '09123456789', 'hana@gmail.com', 'Davao City', NOW()),
+('Metro Supplies', 'John Cruz', '09111111111', 'metro@gmail.com', 'Cebu City', NOW()),
+('Global Source Co.', 'Maria Santos', '09222222222', 'global@gmail.com', 'Manila', NOW()),
+('QuickMart Supplier', 'Pedro Reyes', '09333333333', 'quickmart@gmail.com', 'Davao City', NOW()),
+('Prime Goods Inc.', 'Ana Lopez', '09444444444', 'prime@gmail.com', 'Tagum City', NOW());
+
+INSERT INTO products (product_name, price, stock, supplier_id, created_at)
+VALUES
+('T-shirt', 250.00, 0, 5, NOW()),
+('Jeans', 800.00, 0, 2, NOW()),
+('Jacket', 1200.00, 0, 3, NOW()),
+('Shorts', 300.00, 0, 1, NOW()),
+('Dress', 950.00, 0, 4, NOW());
+
+INSERT INTO stock_movements (product_id, movement_type, quantity, remarks, created_at)
+VALUES
+(1, 'IN', 20, 'Initial stock', NOW()),
+(1, 'OUT', 5, 'Sold items', NOW()),
+(2, 'IN', 15, 'Initial stock', NOW()),
+(3, 'IN', 10, 'Supplier delivery', NOW()),
+(4, 'IN', 25, 'Initial stock', NOW()),
+(5, 'IN', 30, 'Initial stock', NOW()),
+(2, 'OUT', 3, 'Sold items', NOW()),
+(3, 'OUT', 2, 'Sold items', NOW());
+
+SELECT * FROM suppliers;
+SELECT * FROM products;
+SELECT * FROM stock_movements;
+
+for manual couting of products stock 
+
+SELECT 
+    p.product_name,
+    SUM(CASE 
+        WHEN sm.movement_type = 'IN' THEN sm.quantity
+        ELSE -sm.quantity
+    END) AS current_stock
+FROM products p
+LEFT JOIN stock_movements sm ON p.product_id = sm.product_id
+GROUP BY p.product_id;
