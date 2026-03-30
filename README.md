@@ -1,2 +1,3 @@
-# MY-PROJECT
-FOR BUSINESS PURPOSES
+- Description
+- Tech stack (PHP, MySQL, JS)
+- Features (automation, calculations, etc.)
